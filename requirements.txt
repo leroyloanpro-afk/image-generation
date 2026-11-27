@@ -1,0 +1,2 @@
+# Zero external Python dependencies required for local_image_client.py (uses Python stdlib).
+# ComfyUI + ComfyUI-GGUF + ComfyUI-nunchaku run in C:\ComfyUI\venv.
