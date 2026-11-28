@@ -282,6 +282,40 @@ class LocalComfyImageClient:
             workflow["11"]["inputs"]["model"] = ["14", 0]
         return self._submit_and_wait(workflow, output_path, timeout_s)
 
+
+def try_local_generate(
+    prompt: str,
+    output_path: Path | str,
+    reference_image: Optional[Path | str] = None,
+    width: int = 768,
+    height: int = 768,
+) -> bool:
+    """Try generating locally via ComfyUI; return True on success, False if unavailable."""
+    client = LocalComfyImageClient()
+    if not client.is_alive():
+        return False
+    try:
+        if reference_image is not None:
+            client.generate_kontext_edit(
+                prompt=prompt,
+                reference_image=reference_image,
+                output_path=output_path,
+                width=width,
+                height=height,
+            )
+        else:
+            client.generate_z_image(
+                prompt=prompt,
+                output_path=output_path,
+                width=width,
+                height=height,
+            )
+        client.free_vram()
+        return True
+    except Exception as exc:
+        print(f"[LocalComfy] Notice ({exc}). Falling back to cloud API...")
+        return False
+
     def generate_flux1_controlnet(
         self,
         prompt: str,
@@ -412,6 +446,40 @@ class LocalComfyImageClient:
             workflow["11"]["inputs"]["model"] = ["14", 0]
         return self._submit_and_wait(workflow, output_path, timeout_s)
 
+
+def try_local_generate(
+    prompt: str,
+    output_path: Path | str,
+    reference_image: Optional[Path | str] = None,
+    width: int = 768,
+    height: int = 768,
+) -> bool:
+    """Try generating locally via ComfyUI; return True on success, False if unavailable."""
+    client = LocalComfyImageClient()
+    if not client.is_alive():
+        return False
+    try:
+        if reference_image is not None:
+            client.generate_kontext_edit(
+                prompt=prompt,
+                reference_image=reference_image,
+                output_path=output_path,
+                width=width,
+                height=height,
+            )
+        else:
+            client.generate_z_image(
+                prompt=prompt,
+                output_path=output_path,
+                width=width,
+                height=height,
+            )
+        client.free_vram()
+        return True
+    except Exception as exc:
+        print(f"[LocalComfy] Notice ({exc}). Falling back to cloud API...")
+        return False
+
     def generate_kontext_edit(
         self,
         prompt: str,
@@ -520,3 +588,37 @@ class LocalComfyImageClient:
             }
             workflow["11"]["inputs"]["model"] = ["14", 0]
         return self._submit_and_wait(workflow, output_path, timeout_s)
+
+
+def try_local_generate(
+    prompt: str,
+    output_path: Path | str,
+    reference_image: Optional[Path | str] = None,
+    width: int = 768,
+    height: int = 768,
+) -> bool:
+    """Try generating locally via ComfyUI; return True on success, False if unavailable."""
+    client = LocalComfyImageClient()
+    if not client.is_alive():
+        return False
+    try:
+        if reference_image is not None:
+            client.generate_kontext_edit(
+                prompt=prompt,
+                reference_image=reference_image,
+                output_path=output_path,
+                width=width,
+                height=height,
+            )
+        else:
+            client.generate_z_image(
+                prompt=prompt,
+                output_path=output_path,
+                width=width,
+                height=height,
+            )
+        client.free_vram()
+        return True
+    except Exception as exc:
+        print(f"[LocalComfy] Notice ({exc}). Falling back to cloud API...")
+        return False
